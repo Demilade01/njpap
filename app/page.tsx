@@ -36,8 +36,8 @@ const highlights = [
   },
   {
     icon: UsersIcon,
-    title: "Open to all",
-    text: "Welcoming Nigerian and international authors.",
+    title: "Open Access",
+    text: "Free worldwide readership for Nigerian and international research.",
   },
 ]
 

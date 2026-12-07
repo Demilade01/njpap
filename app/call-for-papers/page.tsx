@@ -106,7 +106,10 @@ export default function CallForPapersPage() {
         <SubmitPanel className="mt-12" />
 
         <p className="mt-6 text-sm text-muted-foreground">
-          A publication fee of {site.fees.nigerian.amount} (Nigerian authors) or{" "}
+          NJPAP is an <strong className="text-foreground">{site.publishingModel.name}</strong>{" "}
+          journal and screens all submissions for plagiarism (maximum{" "}
+          <strong className="text-foreground">{site.plagiarism.maxSimilarity} similarity</strong>
+          ). A publication fee of {site.fees.nigerian.amount} (Nigerian authors) or{" "}
           {site.fees.international.amount} (international authors) applies{" "}
           <strong className="text-foreground">only after acceptance</strong>.{" "}
           <Link href="/publication-fees" className="text-primary underline-offset-4 hover:underline">

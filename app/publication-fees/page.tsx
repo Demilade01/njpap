@@ -11,8 +11,9 @@ export const metadata: Metadata = {
 }
 
 const notes = [
-  "The fee is charged per accepted manuscript — it applies only after your manuscript has been accepted.",
-  "Fees are in Naira for Nigerian authors and in US Dollars for international authors.",
+  "NJPAP is an Open Access journal — published articles are immediately free to read and download worldwide.",
+  "There is no submission fee. The publication fee applies only after peer review and formal acceptance.",
+  "Fees are payable in Naira for Nigerian authors and in US Dollars for international authors.",
 ]
 
 export default function PublicationFeesPage() {
