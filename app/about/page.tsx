@@ -2,7 +2,9 @@ import type { Metadata } from "next"
 import {
   BookOpenIcon,
   CalendarDaysIcon,
+  CircleCheckIcon,
   FlaskConicalIcon,
+  GlobeIcon,
   ShieldCheckIcon,
   TargetIcon,
 } from "lucide-react"
@@ -17,8 +19,14 @@ export const metadata: Metadata = {
 }
 
 const facts = [
+  { icon: GlobeIcon, label: "Publishing Model", value: site.publishingModel.name },
   { icon: ShieldCheckIcon, label: "Review", value: "Peer-reviewed" },
   { icon: CalendarDaysIcon, label: "Frequency", value: site.frequency },
+  {
+    icon: CircleCheckIcon,
+    label: "Plagiarism Limit",
+    value: `Max ${site.plagiarism.maxSimilarity} similarity`,
+  },
   { icon: FlaskConicalIcon, label: "Discipline", value: "Pure & Applied Physics" },
   { icon: BookOpenIcon, label: "Publisher", value: site.host.short },
 ]
@@ -40,6 +48,7 @@ export default function AboutPage() {
               {site.about}
             </p>
           </section>
+
           <section>
             <SectionHeading icon={TargetIcon} title="Aims & Scope" />
             <p className="leading-relaxed text-muted-foreground">
@@ -59,6 +68,46 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section>
+            <SectionHeading
+              icon={GlobeIcon}
+              title="Open Access Publishing Model"
+            />
+            <p className="leading-relaxed text-muted-foreground">
+              {site.publishingModel.summary}
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {site.publishingModel.details.map((detail) => (
+                <li
+                  key={detail}
+                  className="flex gap-2.5 text-sm text-muted-foreground"
+                >
+                  <CircleCheckIcon
+                    className="mt-0.5 size-4 shrink-0 text-primary"
+                    aria-hidden
+                  />
+                  <span>{detail}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <SectionHeading
+              icon={ShieldCheckIcon}
+              title="Plagiarism & Publication Ethics"
+            />
+            <p className="leading-relaxed text-muted-foreground">
+              {site.plagiarism.summary}
+            </p>
+            <p className="mt-3 rounded-xl border-l-4 border-primary bg-brand-soft p-4 text-sm text-foreground">
+              <strong className="text-navy">Maximum similarity index:</strong>{" "}
+              All submitted manuscripts must have a similarity index of{" "}
+              <strong>{site.plagiarism.maxSimilarity} or less</strong>{" "}
+              (excluding references and standard mathematical equations).
+            </p>
           </section>
         </div>
 
